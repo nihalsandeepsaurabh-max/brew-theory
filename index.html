@@ -65,19 +65,56 @@ dialog::backdrop{background:#0008}
 [hidden]{display:none!important}
 @media(max-width:640px){.hero{grid-template-columns:1fr}nav{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.roll{overflow-x:auto}}
+/* v1.3.0 colour theme */
+:root,:root[data-theme=light]{--bg:#fff6ee;--card:#ffffff;--ink:#2b1238;--soft:#66466f;--peach:#ff9f68;--line:#f1d3e4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b0f2b;--card:#2a1942;--ink:#fdeefa;--soft:#cdb4dc;--peach:#ff9f68;--line:#4b316b}}
+:root[data-theme=dark]{--bg:#1b0f2b;--card:#2a1942;--ink:#fdeefa;--soft:#cdb4dc;--peach:#ff9f68;--line:#4b316b}
+.hero,#splash{background:linear-gradient(120deg,#ffc14d,#ff7a85,#c79bff,#5fe0d0);background-size:300% 300%;animation:flow 12s ease infinite alternate;color:#2b1238}
+@keyframes flow{to{background-position:100% 100%}}
+h2{background:linear-gradient(90deg,#ee5a36,#d6338a,#7b4ae2);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.item,.cats a{--c:#ff9f68;background:color-mix(in srgb,var(--c) 24%,var(--card));border:2px solid var(--c);transition:transform .2s,box-shadow .2s}
+.item:nth-child(4n+2),.cats a:nth-child(6n+2){--c:#35c9bb}
+.item:nth-child(4n+3),.cats a:nth-child(6n+3){--c:#ff6f9f}
+.item:nth-child(4n),.cats a:nth-child(6n+4){--c:#a77bf3}
+.cats a:nth-child(6n+5){--c:#f5b82e}
+.cats a:nth-child(6n){--c:#5aa9f5}
+.item:hover,.cats a:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 12px 24px #7b4ae240}
+.item:hover .cup,.cats a:hover .cup{animation:wob .5s}
+@keyframes wob{30%{transform:rotate(-8deg)}70%{transform:rotate(8deg)}}
+footer{background:#2b1238}
+button:active{transform:scale(.95)}
+#q{width:100%;max-width:420px;padding:12px 18px;border-radius:99px;border:2px solid #a77bf3;background:var(--card);margin:0 10px 18px 0}
+@media(max-width:640px){section{padding:30px 16px}header{padding:8px 16px}.hero{text-align:center;padding-block:36px}.hero>div:first-child{padding:0 16px!important}.hero .cup{transform:scale(1.3);margin:24px 0}button{min-height:44px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.item{padding:16px}.cats{grid-template-columns:repeat(2,1fr)}.build{gap:20px;justify-content:center}}
+/* v1.4.0 photos */
+.pic{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;background:#fff;transition:transform .15s,scale .3s;animation:float 4s ease-in-out infinite alternate}
+.item:nth-child(even) .pic{animation-delay:-2s}
+@keyframes float{to{translate:0 -8px}}
+.item .pic[data-z]{cursor:zoom-in}
+.pic:hover{scale:1.05}
+.track .pic{width:96px}
+.cats a{aspect-ratio:auto;padding:14px}
+.cats .pic{width:110px}
+#heroimg{max-width:380px;justify-self:center;border-radius:50%;box-shadow:0 20px 50px #2b123855;padding:14px}
+#heroimg.swap{scale:.8;opacity:0}
+#heroimg{transition:scale .3s,opacity .3s,transform .15s}
+#look{text-align:center}
+#look .pic{margin:14px 0;animation:pop .4s,float 4s .4s ease-in-out infinite alternate}
+@keyframes pop{from{scale:.6;opacity:0}}
+@media(max-width:640px){#heroimg{max-width:260px}.cats .pic{width:90px}}
 </style>
 </head>
 <body>
 <div id="splash"><h1>Life’s worth living when there’s coffee in it</h1><button id="enter">Enter Brew Theory</button></div>
 <header>
 <a class="logo" href="#home">Brew Theory</a>
-<nav><a href="#trending">Trending</a><a href="#recent">Recently bought</a><a href="#track">Track order</a><a href="#rewards">Rewards</a><a href="#categories">Categories</a><a href="#recommended">Recommended</a><a href="#contact">Contact</a></nav>
+<nav><a href="#menu">Search</a><a href="#trending">Trending</a><a href="#recent">Recently bought</a><a href="#track">Track order</a><a href="#rewards">Rewards</a><a href="#categories">Categories</a><a href="#recommended">Recommended</a><a href="#contact">Contact</a></nav>
 <button id="theme" role="switch">Dark mode</button>
 <button id="prof" class="go">Sign in</button>
 </header>
 <main id="home">
-<div class="hero"><div style="padding-left:5vw"><h1>Your theory of a good day starts in this cup</h1><button onclick="location.hash='custom'">Build your own coffee</button></div><div class="cup"><i style="height:45%;background:#5a3520"></i><i style="height:30%;background:#d9a878"></i><i style="height:15%;background:#f3dfc3"></i></div></div>
+<div class="hero"><div style="padding-left:5vw"><h1>Your theory of a good day starts in this cup</h1><button onclick="location.hash='custom'">Build your own coffee</button></div><img class="pic" id="heroimg" alt="Featured Brew Theory coffee"></div>
 <section id="level"><h2 id="lv"></h2><progress id="bar" max="50" aria-label="Coffee level" style="width:100%;height:18px;accent-color:#d98a55"></progress><p id="lvt"></p></section>
+<section id="menu"><h2>Search the menu</h2><input id="q" type="search" placeholder="Try caramel, iced or strong" aria-label="Search coffees"><button class="go" id="lucky">🎲 Surprise me</button><div class="grid" id="found" aria-live="polite"></div></section>
 <section id="trending"><h2>Trending coffees</h2><div class="roll"><div class="track" id="ticker"></div></div></section>
 <section id="recent"><h2>Recently bought</h2><div id="orders"></div></section>
 <section id="track"><h2>Track your order</h2><div id="tracking"></div></section>
@@ -98,7 +135,9 @@ dialog::backdrop{background:#0008}
 </form></div></section></main>
 <footer id="contact"><div><h2>Come say hello</h2><p>Brew Theory, your street address<br>Open daily, 8 am to 10 pm</p></div><div><p>Email: hello@brewtheory.example<br>Phone: +91 00000 00000</p><p>Instagram: @yourhandle<br>WhatsApp: your number</p></div></footer>
 <dialog id="dlg" aria-label="Your account"><button data-a="close">Close</button><div id="acc"></div></dialog>
+<dialog id="look" aria-label="Coffee close-up"></dialog>
 <div id="toast" role="status"></div>
+<script src="photos.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 // name, price, description, categories, [coffee, milk, foam]
@@ -121,20 +160,22 @@ const D=[
 ['Cardamom Relativity',280,'Rose and cardamom milk coffee.','hot classics mild',[30,50,10]],
 ['Orange Quantum',300,'Cold brew, orange peel and tonic.','iced strong',[70,0,8]],
 ['The Big Bang Mocha',340,'Chocolate, chilli and a double shot.','hot strong',[50,25,18]]];
+const P=window.BT_PHOTOS||[];
+const photo=(i,z)=>`<img class="pic" src="${P[i]}" alt="${D[i][0]}"${z?` data-z="${i}"`:''}>`;
 const C={hot:'Hot',iced:'Iced',mild:'Mild',strong:'Strong',classics:'Classics',custom:'Custom'};
 const fill=([a,b,c])=>[[a,'#5a3520'],[b,'#d9a878'],[c,'#f3dfc3']].map(([h,k])=>`<i style="height:${h}%;background:${k}"></i>`).join('');
 const cup=r=>`<span class="cup" aria-hidden="true">${fill(r)}</span>`;
-const card=i=>{const d=D[i];return `<article class="item">${cup(d[4])}<h3>${d[0]}</h3><p>${d[2]}</p><button class="go" data-b="${i}">Buy for ₹${d[1]}</button></article>`};
+const card=i=>{const d=D[i];return `<article class="item">${photo(i,1)}<h3>${d[0]}</h3><p>${d[2]}</p><button class="go" data-b="${i}">Buy for ₹${d[1]}</button></article>`};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 let orders=[{n:'Cappuccino',p:220,w:'Sample order'},{n:'Cold Brew',p:270,w:'Sample order'}];
 try{orders=JSON.parse(localStorage.getItem('bt-orders'))||orders}catch(e){}
 function showOrders(){$('orders').innerHTML=orders.length?orders.slice(0,4).map((o,k)=>`<div class="row"><div><h3>${esc(o.n)}</h3>${esc(o.w)}, ₹${o.p}</div><button data-r="${k}">Order again</button></div>`).join(''):'<p>No orders yet. Pick a coffee to get started.</p>';perks()}
 let t;
 function buy(n,p){const l=p,rk='bt-rw-'+cur,rw=load(rk,{used:[],on:null});let note='';if(rw.on){const g=gift(rw.on);p=Math.max(0,Math.round(p*(1-g[1])-g[2]));note=', '+g[0]+' applied';rw.used.push(rw.on);rw.on=null;save(rk,rw)}orders=[{n,p,l,t:Date.now(),w:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})},...orders].slice(0,200);save(okey(),orders);showOrders();if($('dlg').open&&view=='history')render('history');$('toast').textContent=n+' ordered for ₹'+p+note;$('toast').className='on';clearTimeout(t);t=setTimeout(()=>$('toast').className='',2200)}
-const tr=[10,7,12,0,17].map(i=>`<button data-b="${i}">${cup(D[i][4])}<span><h3>${D[i][0]}</h3>Buy for ₹${D[i][1]}</span></button>`).join('');
+const tr=[10,7,12,0,17].map(i=>`<button data-b="${i}">${photo(i)}<span><h3>${D[i][0]}</h3>Buy for ₹${D[i][1]}</span></button>`).join('');
 $('ticker').innerHTML=tr+tr+tr+tr;
 $('slide').innerHTML=[11,14,13,1,15,16,6].map(card).join('');
-$('cats').innerHTML=Object.entries(C).map(([k,v],n)=>`<a href="#${k}">${cup([[55,20,10],[60,0,0],[15,55,15],[80,0,8],[30,30,25],[30,25,20]][n])}${v}</a>`).join('');
+$('cats').innerHTML=Object.entries(C).map(([k,v],n)=>`<a href="#${k}">${photo([0,6,1,2,4,11][n])}${v}</a>`).join('');
 function custom(){const s=+$('shots').value,m=$('milk').value!='No milk';const p=180+(s-1)*50+(m&&$('milk').value!='Whole milk'?40:0)+($('flav').value!='No flavour'?30:0);$('preview').innerHTML=fill([s*18,m?35:0,$('temp').value=='Hot'?10:0]);$('order').textContent='Buy for ₹'+p;return p}
 $('form').oninput=custom;
 $('form').onsubmit=e=>{e.preventDefault();buy($('name').value.trim()||`Custom ${$('temp').value.toLowerCase()} coffee`,custom())};
@@ -191,6 +232,15 @@ const left=3-n%3;$('next').textContent=left+(left>1?' more coffees':' more coffe
 let h='';for(let k=1;k<=Math.floor(n/3);k++)if(!w.used.includes(k))h+=`<article class="item"><h3>${gift(k)[0]}</h3><p>Code BREW${k*3}</p><button class="go" data-c="${k}">${w.on==k?'Applies to next order':'Use on next order'}</button></article>`;
 $('coupons').innerHTML=h;tracking()}
 setInterval(tracking,5000);
+$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase();$('found').innerHTML=q?D.map((d,i)=>(d[0]+' '+d[2]+' '+d[3]).toLowerCase().includes(q)?card(i):'').join('')||'<p>No match yet. Try another word.</p>':''};
+$('lucky').onclick=()=>{$('q').value='';$('found').innerHTML=card(Math.floor(Math.random()*D.length))};
+let hi=0;const hero=$('heroimg'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function setHero(){hero.src=P[hi];hero.alt=D[hi][0];hero.dataset.z=hi}
+setHero();
+if(!calm)setInterval(()=>{hero.classList.add('swap');setTimeout(()=>{hi=(hi+1)%P.length;setHero();hero.classList.remove('swap')},300)},3500);
+document.addEventListener('click',e=>{const z=e.target.dataset.z,L=$('look');if(z!==undefined){const d=D[z];L.innerHTML=`<button data-x>Close</button>${photo(z)}<h3>${d[0]}</h3><p>${d[2]}</p><button class="go" data-b="${z}" data-x>Buy for \u20b9${d[1]}</button>`;L.showModal()}else if(e.target.closest('[data-x]'))L.close()});
+document.addEventListener('pointermove',e=>{const m=e.target;if(calm||!m.classList||!m.classList.contains('pic'))return;const r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;m.style.transform=`perspective(600px) rotateY(${x*24}deg) rotateX(${-y*24}deg)`});
+document.addEventListener('pointerout',e=>{if(e.target.classList&&e.target.classList.contains('pic'))e.target.style.transform=''});
 refresh();custom();route();
 </script>
 </body>
