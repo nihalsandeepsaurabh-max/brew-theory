@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brew Theory</title>
+<meta name="claude:search" content="A coffee shop website for Brew Theory with trending and recommended drinks, category pages, a custom coffee builder and recent orders. Pastel orange, beige and brown, with light and dark modes.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6ead9;--card:#fff7ec;--ink:#442a1c;--soft:#7a5a47;--peach:#f7b98b;--line:#e5cdb3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#231610;--card:#322118;--ink:#f6e6d2;--soft:#c9ab93;--peach:#eda974;--line:#4f3628;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#231610;--card:#322118;--ink:#f6e6d2;--soft:#c9ab93;--peach:#eda974;--line:#4f3628;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.logo{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.2}
+h2{font-size:1.8rem;margin-bottom:18px}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 18px;font-weight:600}
+button.go{background:var(--peach);border-color:var(--peach);color:#442a1c}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:12px 5vw}
+.logo{font-size:1.4rem;margin-right:auto}
+nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+main,section{display:block}
+section{padding:40px 5vw}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:30px;background:var(--peach);color:#442a1c;border-radius:0 0 50% 50%/0 0 60px 60px;padding-block:60px 80px}
+.hero h1{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:22px}
+.hero button{background:#442a1c;color:#fff7ec;border:0}
+.hero .cup{transform:scale(1.8);justify-self:center;margin:60px 0}
+.cup{width:80px;height:92px;border:4px solid #6b4530;border-radius:8px 8px 34px 34px;position:relative;display:flex;flex-direction:column-reverse;background:#fff7ec}
+.cup::after{content:"";position:absolute;right:-24px;top:16px;width:20px;height:30px;border:4px solid #6b4530;border-left:0;border-radius:0 18px 18px 0}
+.cup i{display:block;transition:height .35s}
+.cup i:first-child{border-radius:0 0 30px 30px}
+.roll{overflow:hidden;background:var(--card);border-radius:24px;padding:20px 0}
+.track{display:flex;width:max-content;animation:roll 30s linear infinite}
+.roll:hover .track,.roll:focus-within .track{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+.track button{display:flex;align-items:center;gap:36px;margin-right:20px;border-radius:20px;background:var(--bg);text-align:left;padding:14px 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:24px 24px 60px 24px;padding:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.item p{color:var(--soft);flex:1}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.cats a{aspect-ratio:1;border-radius:50% 50% 24px 24px;background:var(--card);border:1px solid var(--line);display:grid;place-content:center;justify-items:center;gap:14px;font-family:'Young Serif',serif;font-size:1.15rem;transition:background .2s}
+.cats a:hover{background:var(--peach);color:#442a1c}
+.slide{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.slide .item{flex:0 0 240px;scroll-snap-align:start}
+.row{display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.build{display:flex;flex-wrap:wrap;gap:60px;align-items:center}
+.build form{display:grid;gap:12px;flex:1;min-width:250px;max-width:420px}
+.build select,.build input{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.build .cup{transform:scale(1.8);margin:50px}
+footer{background:#442a1c;color:#f6e6d2;padding:40px 5vw;display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
+#splash{position:fixed;inset:0;z-index:20;background:#f7b98b;color:#442a1c;display:grid;place-content:center;justify-items:center;gap:30px;text-align:center;padding:30px}
+#splash h1{font-size:clamp(2rem,6vw,4rem);max-width:15em}
+#toast{position:fixed;left:50%;bottom:0;transform:translate(-50%,200%);margin-bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;transition:transform .3s;width:max-content;max-width:90vw;visibility:hidden}
+dialog{margin:auto;width:min(420px,92vw);max-height:85vh;border:1px solid var(--line);border-radius:28px;background:var(--bg);color:var(--ink);padding:24px}
+dialog::backdrop{background:#0008}
+#acc{display:grid;gap:10px;margin-top:14px}
+#acc input{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.av{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--peach);color:#442a1c;display:grid;place-items:center;font-size:1.6rem}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+[hidden]{display:none!important}
+@media(max-width:640px){.hero{grid-template-columns:1fr}nav{order:3;width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.roll{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div id="splash"><h1>Life’s worth living when there’s coffee in it</h1><button id="enter">Enter Brew Theory</button></div>
+<header>
+<a class="logo" href="#home">Brew Theory</a>
+<nav><a href="#trending">Trending</a><a href="#recent">Recently bought</a><a href="#track">Track order</a><a href="#rewards">Rewards</a><a href="#categories">Categories</a><a href="#recommended">Recommended</a><a href="#contact">Contact</a></nav>
+<button id="theme" role="switch">Dark mode</button>
+<button id="prof" class="go">Sign in</button>
+</header>
+<main id="home">
+<div class="hero"><div style="padding-left:5vw"><h1>Your theory of a good day starts in this cup</h1><button onclick="location.hash='custom'">Build your own coffee</button></div><div class="cup"><i style="height:45%;background:#5a3520"></i><i style="height:30%;background:#d9a878"></i><i style="height:15%;background:#f3dfc3"></i></div></div>
+<section id="level"><h2 id="lv"></h2><progress id="bar" max="50" aria-label="Coffee level" style="width:100%;height:18px;accent-color:#d98a55"></progress><p id="lvt"></p></section>
+<section id="trending"><h2>Trending coffees</h2><div class="roll"><div class="track" id="ticker"></div></div></section>
+<section id="recent"><h2>Recently bought</h2><div id="orders"></div></section>
+<section id="track"><h2>Track your order</h2><div id="tracking"></div></section>
+<section id="rewards"><h2>Your rewards</h2><p id="next"></p><div class="grid" id="coupons"></div></section>
+<section id="categories"><h2>Find your coffee</h2><div class="cats" id="cats"></div></section>
+<section id="recommended"><h2>Recommended for you</h2><div class="slide" id="slide"></div><button data-s="-1" aria-label="Previous coffees">‹</button> <button data-s="1" aria-label="Next coffees">›</button></section>
+</main>
+<main id="page" hidden><section><a href="#categories">‹ All categories</a><h2 id="title" style="margin-top:20px"></h2>
+<div class="grid" id="list"></div>
+<div class="build" id="builder"><div class="cup" id="preview"></div>
+<form id="form">
+<label>Name your brew<input id="name" maxlength="30" placeholder="My morning theory"></label>
+<label>Espresso<select id="shots"><option value="1">Single shot</option><option value="2" selected>Double shot</option><option value="3">Triple shot</option></select></label>
+<label>Milk<select id="milk"><option>Whole milk</option><option>Oat milk</option><option>Almond milk</option><option>No milk</option></select></label>
+<label>Flavour<select id="flav"><option>No flavour</option><option>Vanilla</option><option>Caramel</option><option>Hazelnut</option></select></label>
+<label>Temperature<select id="temp"><option>Hot</option><option>Iced</option></select></label>
+<button class="go" id="order"></button>
+</form></div></section></main>
+<footer id="contact"><div><h2>Come say hello</h2><p>Brew Theory, your street address<br>Open daily, 8 am to 10 pm</p></div><div><p>Email: hello@brewtheory.example<br>Phone: +91 00000 00000</p><p>Instagram: @yourhandle<br>WhatsApp: your number</p></div></footer>
+<dialog id="dlg" aria-label="Your account"><button data-a="close">Close</button><div id="acc"></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+// name, price, description, categories, [coffee, milk, foam]
+const D=[
+['Cappuccino',220,'Espresso, steamed milk and deep foam.','hot classics mild',[30,30,30]],
+['Caffè Latte',240,'Soft, milky and easy to love.','hot mild classics',[20,60,12]],
+['Espresso',150,'A short, bold shot.','hot strong classics',[35,0,8]],
+['Americano',180,'Espresso lengthened with hot water.','hot strong classics',[78,0,5]],
+['Flat White',260,'Double shot under silky milk.','hot strong',[40,45,5]],
+['Mocha',280,'Chocolate, espresso and milk.','hot mild',[40,35,15]],
+['Iced Latte',250,'Cold milk and espresso over ice.','iced mild',[25,60,0]],
+['Cold Brew',270,'Steeped slowly, smooth and strong.','iced strong',[80,0,0]],
+['Caramel Frappé',320,'Blended, sweet and frosty.','iced mild',[30,40,20]],
+['Iced Americano',200,'Crisp, clean and bracing.','iced strong',[75,0,0]],
+['Midnight Hypothesis',290,'Triple shot with dark cocoa.','hot strong',[65,15,8]],
+['Lavender Eureka',300,'Honey and lavender latte.','hot mild',[20,55,15]],
+['Salted Caramel Paradox',310,'Sweet meets salty over ice.','iced mild',[30,45,12]],
+['Maple Gravity',290,'Maple, cinnamon and espresso.','hot mild',[35,45,10]],
+['Coconut Cloud Theory',320,'Cold brew under coconut foam.','iced mild',[50,10,30]],
+['Cardamom Relativity',280,'Rose and cardamom milk coffee.','hot classics mild',[30,50,10]],
+['Orange Quantum',300,'Cold brew, orange peel and tonic.','iced strong',[70,0,8]],
+['The Big Bang Mocha',340,'Chocolate, chilli and a double shot.','hot strong',[50,25,18]]];
+const C={hot:'Hot',iced:'Iced',mild:'Mild',strong:'Strong',classics:'Classics',custom:'Custom'};
+const fill=([a,b,c])=>[[a,'#5a3520'],[b,'#d9a878'],[c,'#f3dfc3']].map(([h,k])=>`<i style="height:${h}%;background:${k}"></i>`).join('');
+const cup=r=>`<span class="cup" aria-hidden="true">${fill(r)}</span>`;
+const card=i=>{const d=D[i];return `<article class="item">${cup(d[4])}<h3>${d[0]}</h3><p>${d[2]}</p><button class="go" data-b="${i}">Buy for ₹${d[1]}</button></article>`};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let orders=[{n:'Cappuccino',p:220,w:'Sample order'},{n:'Cold Brew',p:270,w:'Sample order'}];
+try{orders=JSON.parse(localStorage.getItem('bt-orders'))||orders}catch(e){}
+function showOrders(){$('orders').innerHTML=orders.length?orders.slice(0,4).map((o,k)=>`<div class="row"><div><h3>${esc(o.n)}</h3>${esc(o.w)}, ₹${o.p}</div><button data-r="${k}">Order again</button></div>`).join(''):'<p>No orders yet. Pick a coffee to get started.</p>';perks()}
+let t;
+function buy(n,p){const l=p,rk='bt-rw-'+cur,rw=load(rk,{used:[],on:null});let note='';if(rw.on){const g=gift(rw.on);p=Math.max(0,Math.round(p*(1-g[1])-g[2]));note=', '+g[0]+' applied';rw.used.push(rw.on);rw.on=null;save(rk,rw)}orders=[{n,p,l,t:Date.now(),w:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})},...orders].slice(0,200);save(okey(),orders);showOrders();if($('dlg').open&&view=='history')render('history');$('toast').textContent=n+' ordered for ₹'+p+note;$('toast').className='on';clearTimeout(t);t=setTimeout(()=>$('toast').className='',2200)}
+const tr=[10,7,12,0,17].map(i=>`<button data-b="${i}">${cup(D[i][4])}<span><h3>${D[i][0]}</h3>Buy for ₹${D[i][1]}</span></button>`).join('');
+$('ticker').innerHTML=tr+tr+tr+tr;
+$('slide').innerHTML=[11,14,13,1,15,16,6].map(card).join('');
+$('cats').innerHTML=Object.entries(C).map(([k,v],n)=>`<a href="#${k}">${cup([[55,20,10],[60,0,0],[15,55,15],[80,0,8],[30,30,25],[30,25,20]][n])}${v}</a>`).join('');
+function custom(){const s=+$('shots').value,m=$('milk').value!='No milk';const p=180+(s-1)*50+(m&&$('milk').value!='Whole milk'?40:0)+($('flav').value!='No flavour'?30:0);$('preview').innerHTML=fill([s*18,m?35:0,$('temp').value=='Hot'?10:0]);$('order').textContent='Buy for ₹'+p;return p}
+$('form').oninput=custom;
+$('form').onsubmit=e=>{e.preventDefault();buy($('name').value.trim()||`Custom ${$('temp').value.toLowerCase()} coffee`,custom())};
+function route(){const h=location.hash.slice(1),cat=Object.hasOwn(C,h);$('home').hidden=cat;$('page').hidden=!cat;
+if(cat){$('title').textContent=C[h]+(h=='classics'?'':' coffees');$('builder').hidden=h!='custom';$('list').hidden=h=='custom';$('list').innerHTML=D.map((d,i)=>d[3].split(' ').includes(h)?card(i):'').join('');scrollTo({top:0,behavior:'instant'})}
+else if(h&&$(h))$(h).scrollIntoView()}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{b:i,r,s}=b.dataset;if(i)buy(D[i][0],D[i][1]);if(r)buy(orders[r].n,orders[r].l||orders[r].p);if(b.dataset.c){const k='bt-rw-'+cur,w=load(k,{used:[],on:null});w.on=+b.dataset.c;save(k,w);perks()}if(s)$('slide').scrollBy({left:s*260,behavior:'smooth'})});
+const root=document.documentElement;
+function theme(d,save){root.dataset.theme=d?'dark':'light';$('theme').setAttribute('aria-checked',d);$('theme').textContent=d?'☾ Dark: on':'☀ Dark: off';if(save)try{localStorage.setItem('bt-theme',d?'dark':'light')}catch(e){}}
+let saved;try{saved=localStorage.getItem('bt-theme')}catch(e){}
+theme(saved?saved=='dark':matchMedia('(prefers-color-scheme:dark)').matches);
+$('theme').onclick=()=>theme(root.dataset.theme!='dark',true);
+$('enter').onclick=()=>$('splash').hidden=true;
+if(location.hash.length>1)$('splash').hidden=true;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let accs=load('bt-accs',[]),cur=load('bt-cur',null),view='',phone='',code='';
+const me=()=>accs.find(a=>a.id==cur);
+function okey(){return cur?'bt-orders-'+cur:'bt-orders'}
+const guest=orders;
+const av=a=>a.photo?`<img class="av" src="${esc(a.photo)}" alt="Profile photo">`:`<span class="av">${esc(a.name[0]||'?')}</span>`;
+const btn=(a,t)=>`<button data-a="${a}">${t}</button>`;
+const field=(id,label,val='',type='text')=>`<label>${label}<input id="${id}" type="${type}" value="${esc(val)}"></label>`;
+function refresh(){const a=me();$('prof').textContent=a?a.name:'Sign in';orders=load(okey(),cur?[]:guest);showOrders()}
+function enter(id){cur=id;save('bt-cur',id);refresh();render(id?'menu':'auth')}
+function signIn(via,name,ph=''){let a=accs.find(x=>x.via==via&&x.phone==ph);if(!a){a={id:Date.now().toString(36),via,name,phone:ph,email:'',address:'',photo:''};accs.push(a);save('bt-accs',accs)}enter(a.id)}
+function render(v){view=v;const a=me(),back=btn('menu','‹ Back');let h='';
+if(v=='auth')h=`<h2>Log in or sign up</h2><p>Demo sign-in: nothing is sent or verified, and no password is needed.</p>${field('ph','Mobile number','','tel')}${btn('otp','Get code')}<p id="msg" role="status"></p>${btn('Google','Continue with Google (demo)')}${btn('Facebook','Continue with Facebook (demo)')}${btn('Apple','Continue with Apple (demo)')}${a?back:''}`;
+if(v=='code')h=`<h2>Enter your code</h2><p>Your demo code is ${code}</p>${field('otp','4-digit code')}${btn('verify','Verify')}<p id="msg" role="status"></p>${btn('auth','‹ Back')}`;
+if(v=='menu')h=`${av(a)}<h2>${esc(a.name)}</h2>${btn('settings','⚙ Settings')}${btn('out','Log out')}`;
+if(v=='settings')h=`<h2>Settings</h2>${btn('history','Your orders')}${btn('edit','Edit details')}${btn('auth','Add account')}${btn('switch','Switch account')}${back}`;
+if(v=='history')h=`<h2>Order history</h2>${orders.map((o,k)=>`<div class="row"><div>${esc(o.n)}<br>${esc(o.w)}, ₹${o.p}</div><button data-r="${k}">Order again</button></div>`).join('')||'<p>No orders yet. Close this and pick a coffee.</p>'}${btn('settings','‹ Back')}`;
+if(v=='edit')h=`<h2>Edit details</h2>${av(a)}<label>Change photo<input id="photo" type="file" accept="image/*"></label>${field('nm','Name',a.name)}${field('mob','Mobile number',a.phone,'tel')}${field('em','Email',a.email,'email')}${field('ad','Delivery address',a.address)}${btn('savem','Save details')}<p id="msg" role="status"></p>${btn('settings','‹ Back')}`;
+if(v=='switch')h=`<h2>Switch account</h2>${accs.map(x=>btn('use:'+x.id,esc(x.name)+', '+x.via+(x.id==cur?' (current)':''))).join('')}${btn('auth','Add account')}${btn('settings','‹ Back')}`;
+$('acc').innerHTML=h}
+$('prof').onclick=()=>{render(me()?'menu':'auth');$('dlg').showModal()};
+$('dlg').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=b.dataset.a;
+if(x=='close')$('dlg').close();
+else if(x=='otp'){phone=$('ph').value.replace(/\D/g,'');if(phone.length<10){$('msg').textContent='Enter at least 10 digits.';return}code=String(Math.floor(1000+Math.random()*9000));render('code')}
+else if(x=='verify'){if($('otp').value.trim()!=code){$('msg').textContent='That code doesn’t match. Try again.';return}signIn('Mobile','Coffee lover '+phone.slice(-4),phone)}
+else if(['Google','Facebook','Apple'].includes(x))signIn(x,x+' guest');
+else if(x=='out')enter(null);
+else if(x.startsWith('use:'))enter(x.slice(4));
+else if(x=='savem'){const a=me();a.name=$('nm').value.trim()||a.name;a.phone=$('mob').value.trim();a.email=$('em').value.trim();a.address=$('ad').value.trim();save('bt-accs',accs);$('prof').textContent=a.name;$('msg').textContent='Details saved'}
+else render(x)});
+$('dlg').addEventListener('change',e=>{if(e.target.id!='photo'||!e.target.files[0])return;const img=new Image(),r=new FileReader();r.onload=()=>img.src=r.result;img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(img.width,img.height);c.width=c.height=128;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,128,128);me().photo=c.toDataURL('image/jpeg',.8);save('bt-accs',accs);render('edit')};r.readAsDataURL(e.target.files[0])});
+// reward number k unlocks at 3k coffees: [label, fraction off, rupees off]
+function gift(k){return [['10% off',.1,0],['Free flavour shot (₹30 off)',0,30],['20% off',.2,0],['Free coffee',1,0]][(k-1)%4]}
+function tracking(){const list=orders.filter(o=>o.t).slice(0,3);$('tracking').innerHTML=list.map(o=>{const s=(Date.now()-o.t)/1000,i=s<20?0:s<60?1:2;return `<div class="row"><div style="flex:1"><h3>${esc(o.n)}</h3>${['Order received','Brewing','Ready for pickup'][i]}<br><progress max="3" value="${i+1}" style="width:100%;accent-color:#d98a55"></progress></div></div>`}).join('')||'<p>No active orders. Order a coffee to track it here.</p>'}
+function perks(){const n=orders.filter(o=>o.w!='Sample order').length,v=Math.min(n,50),w=load('bt-rw-'+cur,{used:[],on:null});
+$('lv').textContent='Level '+v+' of 50';$('bar').value=v;$('lvt').textContent=v<50?'Your next coffee takes you to level '+(v+1)+'.':'You’ve reached the top level.';
+const left=3-n%3;$('next').textContent=left+(left>1?' more coffees':' more coffee')+' to unlock your next reward.';
+let h='';for(let k=1;k<=Math.floor(n/3);k++)if(!w.used.includes(k))h+=`<article class="item"><h3>${gift(k)[0]}</h3><p>Code BREW${k*3}</p><button class="go" data-c="${k}">${w.on==k?'Applies to next order':'Use on next order'}</button></article>`;
+$('coupons').innerHTML=h;tracking()}
+setInterval(tracking,5000);
+refresh();custom();route();
+</script>
+</body>
+</html>
