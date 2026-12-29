@@ -1,4 +1,10 @@
 # Changelog
+## v1.4.1
+- Photos moved to photos.js
+## v1.4.0
+- Real photos for all 18 coffees, hero slideshow, float, tilt and close-up view
+## v1.3.0
+- Colourful theme, menu search, Surprise me, hover effects, better phone layout
 ## v1.2.1
 - Fixed the Track order link jumping to the trending banner
 ## v1.2.0
