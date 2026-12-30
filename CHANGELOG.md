@@ -1,4 +1,6 @@
 # Changelog
+## v1.5.0
+- Google sign-in with Firebase (auth.js)
 ## v1.4.1
 - Photos moved to photos.js
 ## v1.4.0
